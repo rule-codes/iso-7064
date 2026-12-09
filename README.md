@@ -1,6 +1,6 @@
 # iso-7064
 
-Use this package when you need to compute or verify ISO/IEC 7064 MOD 97-10 check digits, the check that IBANs and similar identifiers carry. Start from `` ISO.`7064`.MOD_97_10 ``. To validate an IBAN, which moves its country code and check digits to the end before checking, use swift-iso-13616.
+Use this package when you need to compute or verify ISO/IEC 7064 MOD 97-10 check digits, the check that IBANs and similar identifiers carry. Start from `` ISO.`7064`.MOD_97_10 ``. To validate an IBAN, which moves its country code and check digits to the end before checking, use iso-13616.
 
 ## Laws
 
