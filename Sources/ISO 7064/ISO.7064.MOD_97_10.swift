@@ -1,3 +1,3 @@
 extension ISO.`7064` {
-    public enum MOD_97_10 {}
+    @frozen public enum MOD_97_10 {}
 }
