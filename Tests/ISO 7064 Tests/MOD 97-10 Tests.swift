@@ -65,3 +65,21 @@ extension `ISO.7064.MOD_97_10 Tests`.Test.`Edge Case` {
         #expect(try ISO.`7064`.MOD_97_10.remainder(of: digits) < 97)
     }
 }
+
+extension `ISO.7064.MOD_97_10 Tests`.Test.Unit {
+
+    @Test
+    func `an upper-case letter counts as the two digits 10 to 35`() throws {
+        #expect(try ISO.`7064`.MOD_97_10.remainder(of: "A") == ISO.`7064`.MOD_97_10.remainder(of: "10"))
+        #expect(try ISO.`7064`.MOD_97_10.remainder(of: "Z") == ISO.`7064`.MOD_97_10.remainder(of: "35"))
+        #expect(try ISO.`7064`.MOD_97_10.check(for: "1A") == ISO.`7064`.MOD_97_10.check(for: "110"))
+    }
+}
+
+extension `ISO.7064.MOD_97_10 Tests`.Test.`Edge Case` {
+
+    @Test(arguments: ["79444a", "7944 4", "٧٩٤٤٤"])
+    func `isValid returns false for a refused character instead of throwing`(text: String) {
+        #expect(!ISO.`7064`.MOD_97_10.isValid(text))
+    }
+}
