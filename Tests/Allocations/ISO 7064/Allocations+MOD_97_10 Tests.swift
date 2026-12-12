@@ -14,7 +14,11 @@
         @Test
         func `MOD_97_10 check`() {
             Self.record("ISO.`7064`.MOD_97_10.check(for:)", expected: 1) {
-                Benchmark.consume(try? ISO.`7064`.MOD_97_10.check(for: "3214282912345698765432161100"))
+                do throws(ISO.`7064`.MOD_97_10.Error) {
+                    Benchmark.consume(try ISO.`7064`.MOD_97_10.check(for: "3214282912345698765432161100"))
+                } catch {
+                    Benchmark.consume(error)
+                }
             }
         }
     }
