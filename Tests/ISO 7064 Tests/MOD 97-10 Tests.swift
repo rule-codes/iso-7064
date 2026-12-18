@@ -83,3 +83,13 @@ extension `ISO.7064.MOD_97_10 Tests`.Test.`Edge Case` {
         #expect(!ISO.`7064`.MOD_97_10.isValid(text))
     }
 }
+
+extension `ISO.7064.MOD_97_10 Tests`.Test.Unit {
+
+    @Test(arguments: ["30", "794", "1A", "ABNA0417164300NL", "0", "ZZZZ9999"])
+    func `appending the two check digits to the text gives text that isValid accepts`(text: String) throws {
+        let check = try ISO.`7064`.MOD_97_10.check(for: text)
+        #expect(check.count == 2)
+        #expect(ISO.`7064`.MOD_97_10.isValid(text + check))
+    }
+}
