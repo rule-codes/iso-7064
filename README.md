@@ -4,6 +4,13 @@ Use this package when you need to compute or verify ISO/IEC 7064 MOD 97-10 check
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-7064", branch: "main")`
+- `.product(name: "ISO 7064", package: "iso-7064")`
+
 ## Products
 
 - `ISO 7064` (library)
