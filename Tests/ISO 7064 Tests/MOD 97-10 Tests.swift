@@ -93,3 +93,22 @@ extension `ISO.7064.MOD_97_10 Tests`.Test.Unit {
         #expect(ISO.`7064`.MOD_97_10.isValid(text + check))
     }
 }
+
+extension `ISO.7064.MOD_97_10 Tests`.Test.Unit {
+
+    @Test
+    func `the remainder of digits is that of the number they write`() throws {
+        for number in 0..<10_000 {
+            #expect(Int(try ISO.`7064`.MOD_97_10.remainder(of: String(number))) == number % 97)
+        }
+        #expect(Int(try ISO.`7064`.MOD_97_10.remainder(of: String(Int.max))) == Int.max % 97)
+    }
+
+    @Test
+    func `the remainder of letters is that of the two digits each stands for`() throws {
+        for (offset, letter) in "ABCDEFGHIJKLMNOPQRSTUVWXYZ".enumerated() {
+            let pair = "96\(letter)"
+            #expect(Int(try ISO.`7064`.MOD_97_10.remainder(of: pair)) == (9_600 + 10 + offset) % 97)
+        }
+    }
+}
