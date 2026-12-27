@@ -1,5 +1,7 @@
 # iso-7064
 
+An independent implementation of ISO 7064. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need to compute or verify ISO/IEC 7064 MOD 97-10 check digits, the check that IBANs and similar identifiers carry.
 
 Class: standard.
